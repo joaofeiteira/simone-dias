@@ -15,6 +15,7 @@ import {
   MessageCircle,
   ChevronLeft,
   ChevronRight,
+  CalendarCheck,
 } from "lucide-react";
 
 import { PetalField } from "@/components/PetalField";
@@ -22,7 +23,6 @@ import logoUrl from "@/assets/cortado.png";
 const logoAsset = { url: logoUrl };
 import marbleAsset from "@/assets/marble-bg.jpg";
 import portraitAsset from "@/assets/simone-portrait.jpeg";
-import result1 from "@/assets/result-1.jpg";
 import result2 from "@/assets/result-2.jpg";
 import result3 from "@/assets/result-3.jpg";
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Tratamentos estéticos personalizados com Simone Dias. Cuidados faciais, corporais e protocolos exclusivos em um ambiente acolhedor e luxuoso.",
+          "Tratamentos estéticos personalizados com Simone Dias. Cuidados faciais, corporais e protocolos exclusivos em um espaço reservado e acolhedor.",
       },
       { property: "og:title", content: "Simone Dias — Estética Personalizada" },
       {
@@ -249,21 +249,23 @@ function About() {
             Cada cliente é única — e cada cuidado também precisa ser.
           </p>
           <p className="text-foreground/80 leading-relaxed mb-8">
-            No ateliê, você encontra ambiente sereno, produtos de alta performance
-            e um atendimento que respeita o seu tempo, suas escolhas e a beleza
-            que já existe em você.
+            Os atendimentos acontecem em um espaço reservado e intimista,
+            preparado com carinho para que você se sinta em casa: privacidade,
+            tranquilidade e toda a atenção voltada só para você — no seu tempo,
+            respeitando suas escolhas e a beleza que já existe em você.
           </p>
           <div className="grid grid-cols-3 gap-4 sm:gap-6 border-t border-rose-gold-soft/40 pt-8">
             {[
-              { n: "+10", l: "Anos de experiência" },
-              { n: "+1.5k", l: "Clientes atendidas" },
-              { n: "100%", l: "Personalizado" },
+              { icon: Heart, l: "Atendimento individual" },
+              { icon: CalendarCheck, l: "Com hora marcada" },
+              { icon: Sparkles, l: "100% personalizado" },
             ].map((s) => (
               <div key={s.l}>
-                <div className="font-serif text-3xl text-rose-gold-deep">
-                  {s.n}
-                </div>
-                <div className="text-xs uppercase tracking-wide sm:tracking-wider text-foreground/60 mt-1">
+                <s.icon
+                  className="w-7 h-7 text-rose-gold-deep"
+                  strokeWidth={1.5}
+                />
+                <div className="text-xs uppercase tracking-wide sm:tracking-wider text-foreground/60 mt-3 leading-snug">
                   {s.l}
                 </div>
               </div>
@@ -366,7 +368,8 @@ function Services() {
 
 function Results() {
   const items = [
-    { img: result1, label: "Ambiente acolhedor" },
+    // Foto real do espaço ainda vai ser enviada — até lá mostra "Em breve"
+    { img: null, label: "Ambiente acolhedor" },
     { img: result2, label: "Cuidados de alta performance" },
     { img: result3, label: "Resultados que iluminam" },
   ];
@@ -391,17 +394,38 @@ function Results() {
               className="reveal group relative overflow-hidden rounded-3xl shadow-soft hover:shadow-rose transition-shadow"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              <img
-                src={it.img}
-                alt={it.label}
-                loading="lazy"
-                width={800}
-                height={800}
-                className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-[1200ms]"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 pt-12 pb-5 px-5 bg-gradient-to-t from-[#5c3328]/85 via-[#5c3328]/45 to-transparent text-pearl font-serif italic text-lg drop-shadow-md">
-                {it.label}
-              </figcaption>
+              {it.img ? (
+                <img
+                  src={it.img}
+                  alt={it.label}
+                  loading="lazy"
+                  width={800}
+                  height={800}
+                  className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-[1200ms]"
+                />
+              ) : (
+                <div className="w-full aspect-square bg-gradient-blush border border-rose-gold-soft/40 rounded-3xl grid place-items-center text-center px-8">
+                  <div>
+                    <img
+                      src={`${import.meta.env.BASE_URL}favicon.png`}
+                      alt=""
+                      aria-hidden="true"
+                      className="w-24 h-24 mx-auto mb-6 opacity-80"
+                    />
+                    <p className="font-script text-4xl text-rose-gold-gradient leading-[1.4]">
+                      Em breve
+                    </p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.25em] text-foreground/55">
+                      Fotos do nosso espaço
+                    </p>
+                  </div>
+                </div>
+              )}
+              {it.img && (
+                <figcaption className="absolute inset-x-0 bottom-0 pt-12 pb-5 px-5 bg-gradient-to-t from-[#5c3328]/85 via-[#5c3328]/45 to-transparent text-pearl font-serif italic text-lg drop-shadow-md">
+                  {it.label}
+                </figcaption>
+              )}
             </figure>
           ))}
         </div>
@@ -413,7 +437,7 @@ function Results() {
 const testimonials = [
   {
     name: "Marina C.",
-    text: "Saio do ateliê da Simone outra mulher. Cuidado, técnica e leveza — tudo no lugar certo.",
+    text: "Saio de cada atendimento com a Simone outra mulher. Cuidado, técnica e leveza — tudo no lugar certo.",
   },
   {
     name: "Beatriz L.",
