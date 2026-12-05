@@ -21,7 +21,7 @@ import { PetalField } from "@/components/PetalField";
 import logoUrl from "@/assets/cortado.png";
 const logoAsset = { url: logoUrl };
 import marbleAsset from "@/assets/marble-bg.jpg";
-import portraitAsset from "@/assets/about-portrait.jpg";
+import portraitAsset from "@/assets/simone-portrait.jpeg";
 import result1 from "@/assets/result-1.jpg";
 import result2 from "@/assets/result-2.jpg";
 import result3 from "@/assets/result-3.jpg";
@@ -228,8 +228,8 @@ function About() {
             src={portraitAsset}
             alt="Simone Dias, esteticista"
             loading="lazy"
-            width={800}
-            height={1024}
+            width={1122}
+            height={1402}
             className="relative rounded-3xl shadow-rose object-cover w-full aspect-[4/5]"
           />
         </div>
